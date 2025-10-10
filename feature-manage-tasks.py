@@ -6,7 +6,7 @@
 
 
 
-def update_tasks(task1):
+def update_tasks(task1=''):
     task1 = int(input('enter number from 1-3 here: ')) #encapsulate this with the function
 
     update = {
@@ -21,6 +21,6 @@ def update_tasks(task1):
             update[key] = input('change task here: ')
     return update
 
-
-
+print(update_tasks())
+ 
 
