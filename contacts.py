@@ -7,15 +7,31 @@ contacts_list = {
     'wally': '555-555-5555'
 }
 
-def create_contact(name, phone_num):
+def create_contact():
+    name = str(input('enter name: '))
     if name not in contacts_list:
-        contacts_list[name] = str(phone_num)
-        return contacts_list
+        phone_num = str(input('enter phone number: '))
+        contacts_list[name] = phone_num
+        return "Contact created! Now get outta here you silly goose.", contacts_list
     else:
-        return "this contact already exists silly pants"
+        return "This contact already exists silly pants. Would you like to update the existing contact?"
 
-# print(create_contact('adam', '666-666-6666'))
+# print(create_contact())
 
-# def update_contact(name, new_num):
-#     contacts_list
+def delete_contact():
+    name = str(input("enter name: "))
+    if name in contacts_list:
+        del contacts_list[name]
+        return "Contact deleted! Who hurt you? :/", contacts_list
+    else:
+        return "You're literally trying to delete someone who don't exist."
+
+# print(delete_contact())
+
+def read_contacts():
+    return contacts_list
+
+# print(read_contacts())
+
+
 
