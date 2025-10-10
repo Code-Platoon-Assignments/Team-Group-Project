@@ -1,14 +1,14 @@
 
 
-print('Create, update, delete and read tsks and subtasks')
+# print('Create, update, delete and read tsks and subtasks')
 
 
 
-a = int(input('enter number from 1-3 here: '))
 
 
 def update_tasks(task1):
-    
+    task1 = int(input('enter number from 1-3 here: ')) #encapsulate this with the function
+
     update = {
         1 : 'sleep',
         2 : 'clean',
@@ -22,4 +22,5 @@ def update_tasks(task1):
     return update
 
 
-print(update_tasks(a))
+
+
