@@ -6,7 +6,6 @@ def search_web():
     if not query:
         print("Invalid query")
         return "Failed search"
-    # query=query.replace(" ", "+")
     encoded_query = urllib.parse.quote_plus(query)
     url= f"https://google.com/search?q={encoded_query}"
     webbrowser.open_new(url)
@@ -18,7 +17,10 @@ def view_history(search_history):
     
     history=""
     for idx, search in enumerate(search_history):
-        history+=f"Search {idx+1} {search} "
+        if idx !=4:
+            history+=f"Search {idx+1} {search}\n"
+        else:
+            break
     print(history)
 
 def use_internet():
@@ -45,15 +47,7 @@ def use_internet():
             break
         else:
             print("ENTER A VALID INPUT!")
-    #home page function goes here
-    
-# def url_lib_web():
-#     http=urllib3.PoolManager()
-#     resp = http.request("GET", "https://gprivate.com/search/index.html?q=#gsc.q=Chinese+food+near+me")
-#     resp=resp.json()
-#     print(resp)
-    
-# url_lib_web()
+        #home page function goes here
 
 use_internet()
 
