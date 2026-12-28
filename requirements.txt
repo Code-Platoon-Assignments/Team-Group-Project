@@ -1,3 +1,5 @@
 pytest==8.3.4
 rich
 psycopg[binary]
+pytest-django
+django
