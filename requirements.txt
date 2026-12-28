@@ -1,2 +1,6 @@
+click==8.5.1
+lxml==6.2.1
+primp==2.0.3
+urllib3==2.8.1
 ascii-magic==2.7.5
 pytest==9.2.0
