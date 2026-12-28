@@ -1,15 +1,6 @@
 import webbrowser
 import urllib.parse
 
-def search_web():
-    query=input("Enter a search query: ")
-    if not query:
-        print("Invalid query")
-        return "Failed search"
-    encoded_query = urllib.parse.quote_plus(query)
-    url= f"https://google.com/search?q={encoded_query}"
-    webbrowser.open_new(url)
-    return query
 
 def view_history(search_history):
     if not search_history:
@@ -25,6 +16,19 @@ def view_history(search_history):
 
 def use_internet():
     past_results=[]
+    
+    def search_web():
+        query=input("Enter a search query: ")
+        if not query:
+            print("Invalid query")
+            past_results.append("No search input")
+        encoded_query = urllib.parse.quote_plus(query)
+        url= f"https://google.com/search?q={encoded_query}"
+        success=webbrowser.open_new(url)
+        past_results.append(query)
+        return success
+    
+    
     while True:
         print(
             """
@@ -38,8 +42,7 @@ def use_internet():
         option=input("Select an option 1-3")
         option=int(option)
         if option == 1:
-            query=search_web()
-            past_results.append(query)
+            search_web()
         elif option == 2:
             view_history(past_results)
         elif option == 3:
