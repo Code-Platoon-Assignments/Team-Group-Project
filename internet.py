@@ -21,7 +21,7 @@ def use_internet():
         query=input("Enter a search query: ")
         if not query:
             print("Invalid query")
-            past_results.append("No search input")
+            return None
         encoded_query = urllib.parse.quote_plus(query)
         url= f"https://google.com/search?q={encoded_query}"
         success=webbrowser.open_new(url)
@@ -47,10 +47,10 @@ def use_internet():
             view_history(past_results)
         elif option == 3:
             print("HAVE A NICE DAY!")
+            #home function goes here
             break
         else:
             print("ENTER A VALID INPUT!")
-        #home page function goes here
 
 use_internet()
 
