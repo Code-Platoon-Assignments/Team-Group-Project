@@ -8,7 +8,7 @@ RED = "\033[91m"
 RESET = "\033[0m"
 
 def display_logo():
-    eagle = AsciiArt.from_image("assets/eagle.jpg")
+    eagle = AsciiArt.from_image("assets/eagle.png")
     eagle.to_terminal(columns=50)
 
 def main_menu():
